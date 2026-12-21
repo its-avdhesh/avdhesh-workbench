@@ -1,0 +1,12 @@
+{
+  "id": "my-api-review",
+  "name": "My API checklist",
+  "kind": "rule",
+  "provider": "My team",
+  "stages": ["L3", "L4"],
+  "summary": "Review HTTP compatibility before merging an API change.",
+  "caution": "Apply this checklist manually to the API diff.",
+  "tags": ["http", "api", "review", "compatibility"],
+  "source": "examples/api-review.md",
+  "access": "personal"
+}

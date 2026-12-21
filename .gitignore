@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*
+.venv/
+.claude/settings.local.json
+*.zip
+*.tmp
+.ruff_cache/
+# Generated exports can contain personal records.
+Library.html
+plugins/avdhesh/library/personal.json

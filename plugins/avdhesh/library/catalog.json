@@ -1,0 +1,648 @@
+{
+  "entries": [
+    {
+      "id": "find",
+      "name": "Library search",
+      "kind": "skill",
+      "stages": [
+        "U"
+      ],
+      "summary": "Find and compare options from the library in Claude Code.",
+      "caution": "Recommendations only. Select and invoke the next step yourself.",
+      "tags": [
+        "browse",
+        "search",
+        "options",
+        "discover",
+        "help",
+        "choose",
+        "capabilities"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "skills/find/SKILL.md",
+      "command": "/avdhesh:find"
+    },
+    {
+      "id": "brief",
+      "name": "Requirements brief",
+      "kind": "skill",
+      "stages": [
+        "L1",
+        "L2"
+      ],
+      "summary": "Turn an idea into a short brief with exclusions and observable acceptance checks.",
+      "caution": "Returns a draft in chat. No project changes.",
+      "tags": [
+        "discovery",
+        "clarify",
+        "unclear",
+        "questions",
+        "product",
+        "users",
+        "brainstorm",
+        "requirements",
+        "prd",
+        "scope",
+        "idea",
+        "define",
+        "features"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "skills/brief/SKILL.md",
+      "command": "/avdhesh:brief"
+    },
+    {
+      "id": "scope",
+      "name": "Release scope",
+      "kind": "skill",
+      "stages": [
+        "L2",
+        "L4"
+      ],
+      "summary": "Separate required work from later ideas and suggest a version change.",
+      "caution": "Needs an outcome. Version advice depends on the prior contract.",
+      "tags": [
+        "scope",
+        "creep",
+        "backlog",
+        "roadmap",
+        "milestones",
+        "version",
+        "semver",
+        "release",
+        "planning",
+        "prioritize",
+        "split",
+        "defer"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "skills/scope/SKILL.md",
+      "command": "/avdhesh:scope"
+    },
+    {
+      "id": "review",
+      "name": "Evidence review",
+      "kind": "skill",
+      "stages": [
+        "L3",
+        "L4"
+      ],
+      "summary": "Compare a change against its acceptance criteria and identify untested behavior.",
+      "caution": "Provide the diff or paths and requirements. This does not run tests.",
+      "tags": [
+        "review",
+        "code",
+        "test",
+        "verification",
+        "regression",
+        "quality",
+        "assurance",
+        "changes",
+        "audit",
+        "requirements",
+        "diff"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "skills/review/SKILL.md",
+      "command": "/avdhesh:review"
+    },
+    {
+      "id": "scope-auditor",
+      "name": "Scope auditor",
+      "kind": "agent",
+      "stages": [
+        "L2",
+        "L4"
+      ],
+      "summary": "Get a second read-only assessment of whether project files support a release claim.",
+      "caution": "Supply a baseline and relevant paths. The agent cannot execute tests.",
+      "tags": [
+        "audit",
+        "agent",
+        "independent",
+        "scope",
+        "drift",
+        "review",
+        "release",
+        "criteria",
+        "evidence",
+        "files"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "agents/scope-auditor.md"
+    },
+    {
+      "id": "release-brief",
+      "name": "Release brief template",
+      "kind": "template",
+      "stages": [
+        "L2",
+        "L4"
+      ],
+      "summary": "Capture one release goal with checks, exclusions and rollback notes.",
+      "caution": "Copy into a project only when useful. Approval stays with the owner.",
+      "tags": [
+        "template",
+        "release",
+        "version",
+        "milestone",
+        "scope",
+        "planning",
+        "decision",
+        "rollback"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "resources/release-brief.md"
+    },
+    {
+      "id": "scope-rule",
+      "name": "Scope boundaries",
+      "kind": "rule",
+      "stages": [
+        "U"
+      ],
+      "summary": "Keep unrelated work outside the active change and flag permission increases.",
+      "caution": "Apply manually. A written rule cannot enforce permissions.",
+      "tags": [
+        "guardrail",
+        "standards",
+        "policy",
+        "scope",
+        "creep",
+        "permissions",
+        "instructions",
+        "boundaries"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "resources/scope-rule.md"
+    },
+    {
+      "id": "project-instructions",
+      "name": "Project instructions",
+      "kind": "instruction",
+      "stages": [
+        "U"
+      ],
+      "summary": "Draft a project-specific CLAUDE.md with tested commands and conventions.",
+      "caution": "Replace placeholders and review existing guidance before merging.",
+      "tags": [
+        "setup",
+        "repo",
+        "repository",
+        "instructions",
+        "claude.md",
+        "onboarding",
+        "standards",
+        "initialize"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "resources/project-instructions.md"
+    },
+    {
+      "id": "change-workflow",
+      "name": "Small change workflow",
+      "kind": "workflow",
+      "stages": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "summary": "Take one change from a failing example to a verified diff and handoff.",
+      "caution": "Optional checklist. Start at any relevant step.",
+      "tags": [
+        "workflow",
+        "feature",
+        "fix",
+        "change",
+        "test",
+        "handoff",
+        "verification",
+        "implementation"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "resources/change-workflow.md"
+    },
+    {
+      "id": "context-bar",
+      "name": "Context bar",
+      "kind": "plugin",
+      "stages": [
+        "U"
+      ],
+      "summary": "Show a coloured row below the typing box with the model, context window usage, time, skills in context and subagent task progress.",
+      "caution": "Separate opt-in plugin with an observe-only hooks module. Install it yourself; the toolkit installer does not.",
+      "tags": [
+        "status",
+        "statusline",
+        "context",
+        "window",
+        "tokens",
+        "usage",
+        "monitor",
+        "model",
+        "clock",
+        "skills",
+        "subagents",
+        "progress",
+        "bar"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "../context-bar/README.md"
+    },
+    {
+      "id": "matt-skills",
+      "name": "Matt Pocock Skills",
+      "kind": "plugin",
+      "stages": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "summary": "Select individual engineering practices for discovery, planning, coding and review.",
+      "caution": "Check repository setup and skill invocation rules before use.",
+      "tags": [
+        "skills",
+        "suite",
+        "plugin",
+        "interview",
+        "test",
+        "review",
+        "design",
+        "architecture"
+      ],
+      "provider": "Matt Pocock",
+      "access": "reference",
+      "source": "https://github.com/mattpocock/skills"
+    },
+    {
+      "id": "grill-me",
+      "name": "Grill me",
+      "kind": "skill",
+      "stages": [
+        "L1"
+      ],
+      "summary": "Stress-test an idea through probing questions before choosing a direction.",
+      "caution": "Expect an extended interview. Use a short brief for a quick decision.",
+      "tags": [
+        "brainstorm",
+        "idea",
+        "discovery",
+        "challenge",
+        "unknown",
+        "assumptions",
+        "clarify",
+        "interview",
+        "requirements"
+      ],
+      "provider": "Matt Pocock",
+      "access": "reference",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md"
+    },
+    {
+      "id": "grill-with-docs",
+      "name": "Grill with docs",
+      "kind": "skill",
+      "stages": [
+        "L1",
+        "L2"
+      ],
+      "summary": "Clarify a design while documenting shared terminology and decisions.",
+      "caution": "May write a glossary and architecture decision records.",
+      "tags": [
+        "design",
+        "interview",
+        "architecture",
+        "discovery",
+        "questions",
+        "decisions",
+        "glossary",
+        "terms",
+        "requirements"
+      ],
+      "provider": "Matt Pocock",
+      "access": "reference",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md"
+    },
+    {
+      "id": "wayfinder",
+      "name": "Wayfinder",
+      "kind": "skill",
+      "stages": [
+        "L1",
+        "L2"
+      ],
+      "summary": "Explore large initiatives across sessions through linked decision tickets.",
+      "caution": "May write to a tracker. Agree on the destination and permissions first.",
+      "tags": [
+        "initiative",
+        "planning",
+        "roadmap",
+        "architecture",
+        "strategy",
+        "large",
+        "project",
+        "milestones",
+        "decisions",
+        "issues"
+      ],
+      "provider": "Matt Pocock",
+      "access": "reference",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md"
+    },
+    {
+      "id": "tdd",
+      "name": "Test-driven development",
+      "kind": "skill",
+      "stages": [
+        "L3",
+        "L4"
+      ],
+      "summary": "Build a small behavior by starting with a failing test and refactoring after it passes.",
+      "caution": "Requires a runnable test harness and a defined behavior.",
+      "tags": [
+        "test",
+        "tdd",
+        "red",
+        "green",
+        "refactor",
+        "behavior",
+        "feature",
+        "development",
+        "implementation",
+        "unit"
+      ],
+      "provider": "Matt Pocock",
+      "access": "reference",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md"
+    },
+    {
+      "id": "diagnosing-bugs",
+      "name": "Diagnosing bugs",
+      "kind": "skill",
+      "stages": [
+        "L3",
+        "L4"
+      ],
+      "summary": "Reproduce a bug, narrow down its cause and verify a fix with a regression test.",
+      "caution": "Start with a safe reproduction and avoid sensitive production data.",
+      "tags": [
+        "bug",
+        "debug",
+        "troubleshooting",
+        "failing",
+        "broken",
+        "crash",
+        "error",
+        "slow",
+        "fix",
+        "performance",
+        "regression",
+        "diagnose"
+      ],
+      "provider": "Matt Pocock",
+      "access": "reference",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md"
+    },
+    {
+      "id": "code-review",
+      "name": "Code review",
+      "kind": "skill",
+      "stages": [
+        "L3",
+        "L4"
+      ],
+      "summary": "Check a diff for coding standards and fidelity to the original request.",
+      "caution": "Choose a comparison point and account for additional agent calls.",
+      "tags": [
+        "review",
+        "code",
+        "pull",
+        "request",
+        "pr",
+        "diff",
+        "quality",
+        "standards",
+        "verify"
+      ],
+      "provider": "Matt Pocock",
+      "access": "reference",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md"
+    },
+    {
+      "id": "improve-codebase-architecture",
+      "name": "Architecture review",
+      "kind": "skill",
+      "stages": [
+        "L2",
+        "L3"
+      ],
+      "summary": "Find existing modules whose interfaces could be simplified.",
+      "caution": "Best suited to an existing codebase. Review suggestions before editing.",
+      "tags": [
+        "architecture",
+        "design",
+        "modules",
+        "refactor",
+        "coupling",
+        "maintainability",
+        "codebase"
+      ],
+      "provider": "Matt Pocock",
+      "access": "reference",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md"
+    },
+    {
+      "id": "spec-kit",
+      "name": "GitHub Spec Kit",
+      "kind": "workflow",
+      "stages": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "summary": "Develop a feature through specification, planning, tasks and implementation.",
+      "caution": "Separate CLI setup. Check generated project files and avoid competing task lists.",
+      "tags": [
+        "spec",
+        "specification",
+        "clarify",
+        "technical",
+        "plan",
+        "tasks",
+        "implementation",
+        "feature",
+        "requirements",
+        "breakdown",
+        "spec-driven"
+      ],
+      "provider": "GitHub",
+      "access": "reference",
+      "source": "https://github.com/github/spec-kit"
+    },
+    {
+      "id": "ecc",
+      "name": "Everything Claude Code",
+      "kind": "plugin",
+      "stages": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "summary": "Explore specialist agents, development skills and engineering conventions.",
+      "caution": "Review hooks, permission changes and overlaps before enabling components.",
+      "tags": [
+        "ecc",
+        "agents",
+        "skills",
+        "quality",
+        "testing",
+        "review",
+        "coding",
+        "standards",
+        "plugin",
+        "harness"
+      ],
+      "provider": "affaan-m",
+      "access": "reference",
+      "source": "https://github.com/affaan-m/ECC"
+    },
+    {
+      "id": "claude-mem",
+      "name": "Claude-Mem",
+      "kind": "memory",
+      "stages": [
+        "U"
+      ],
+      "summary": "Recover working context across sessions with persistent memory.",
+      "caution": "Review retention, captured data and model destinations before using private projects.",
+      "tags": [
+        "memory",
+        "context",
+        "remember",
+        "sessions",
+        "persistent",
+        "recall",
+        "history",
+        "previous",
+        "forget"
+      ],
+      "provider": "thedotmack",
+      "access": "reference",
+      "source": "https://github.com/thedotmack/claude-mem"
+    },
+    {
+      "id": "graphify",
+      "name": "Graphify",
+      "kind": "tool",
+      "stages": [
+        "U"
+      ],
+      "summary": "Map codebase relationships and explore dependencies with a knowledge graph.",
+      "caution": "Review which files are indexed, output storage and optional model calls.",
+      "tags": [
+        "graph",
+        "knowledge",
+        "codebase",
+        "dependencies",
+        "relationships",
+        "understand",
+        "architecture",
+        "explore",
+        "repo",
+        "visualize",
+        "map",
+        "navigation"
+      ],
+      "provider": "Graphify Labs",
+      "access": "reference",
+      "source": "https://github.com/Graphify-Labs/graphify"
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "kind": "mcp",
+      "stages": [
+        "U"
+      ],
+      "summary": "Look up library documentation and API examples for a selected version.",
+      "caution": "Check what queries leave the machine. Exclude private code and credentials.",
+      "tags": [
+        "documentation",
+        "latest",
+        "docs",
+        "api",
+        "library",
+        "reference",
+        "examples",
+        "framework",
+        "sdk"
+      ],
+      "provider": "Upstash",
+      "access": "reference",
+      "source": "https://github.com/upstash/context7"
+    },
+    {
+      "id": "github-mcp",
+      "name": "GitHub MCP Server",
+      "kind": "mcp",
+      "stages": [
+        "U"
+      ],
+      "summary": "Read repository files, issues and pull requests through GitHub tools.",
+      "caution": "Use the minimum necessary toolsets and permissions. Writes affect remote state.",
+      "tags": [
+        "github",
+        "repository",
+        "issue",
+        "pull",
+        "request",
+        "pr",
+        "tracker",
+        "branch",
+        "remote"
+      ],
+      "provider": "GitHub",
+      "access": "reference",
+      "source": "https://github.com/github/github-mcp-server"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright MCP",
+      "kind": "mcp",
+      "stages": [
+        "U"
+      ],
+      "summary": "Inspect and exercise browser flows through a browser automation server.",
+      "caution": "Use a separate test profile and avoid real transactions.",
+      "tags": [
+        "browser",
+        "ui",
+        "frontend",
+        "automation",
+        "test",
+        "web",
+        "e2e",
+        "page",
+        "click",
+        "screenshot",
+        "end-to-end"
+      ],
+      "provider": "Microsoft",
+      "access": "reference",
+      "source": "https://github.com/microsoft/playwright-mcp"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "context-bar",
+  "version": "0.1.0",
+  "description": "Optional colour band below the typing box: model, context fill, time, toolkit and model skills in context, subagent task progress.",
+  "author": {"name": "Avdhesh Bhadoriya"},
+  "types": "./types/index.d.ts"
+}

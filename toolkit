@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Avdhesh Toolkit. Standard-library-only catalog commands."""
+
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+PLUGIN = ROOT / "plugins/avdhesh"
+PERSONAL = PLUGIN / "library/personal.json"
+BASE = PLUGIN / "library/catalog.json"
+VERSION = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())["version"]
+STAGES = ["L1", "L2", "L3", "L4", "U"]
+KINDS = [
+    "plugin",
+    "skill",
+    "agent",
+    "tool",
+    "mcp",
+    "workflow",
+    "memory",
+    "rule",
+    "instruction",
+    "template",
+    "hook",
+]
+ACCESS = ["included", "personal", "reference"]
+STOP = {
+    "i",
+    "am",
+    "want",
+    "to",
+    "can",
+    "you",
+    "me",
+    "the",
+    "a",
+    "an",
+    "my",
+    "in",
+    "from",
+    "of",
+    "this",
+    "have",
+    "with",
+    "what",
+    "and",
+    "how",
+    "on",
+    "for",
+    "where",
+    "do",
+    "is",
+    "would",
+    "should",
+    "like",
+    "use",
+    "need",
+    "help",
+    "which",
+    "options",
+    "are",
+    "available",
+    "by",
+    "it",
+    "we",
+    "at",
+    "as",
+}
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def string(value):
+    return (
+        isinstance(value, str)
+        and 0 < len(value.strip()) <= 1000
+        and value.isprintable()
+    )
+
+
+def validate(d, personal):
+    required = {
+        "id",
+        "name",
+        "kind",
+        "provider",
+        "stages",
+        "summary",
+        "caution",
+        "tags",
+        "source",
+        "access",
+    }
+    check(
+        isinstance(d, dict) and required <= d.keys() <= required | {"command"},
+        "Wrong record fields. See examples/component.json",
+    )
+    check(
+        all(string(v) for k, v in d.items() if k not in ("stages", "tags")),
+        "Use nonempty, single-line text fields",
+    )
+    key = d["id"]
+    check(
+        re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", key) and len(key) <= 64,
+        "Invalid id: " + key,
+    )
+    check(d["kind"] in KINDS, "Unknown component type: " + key)
+    for field in ("stages", "tags"):
+        vals = d[field]
+        check(
+            isinstance(vals, list)
+            and vals
+            and all(string(i) for i in vals)
+            and len(set(vals)) == len(vals),
+            "Bad " + field + " for " + key,
+        )
+    check(set(d["stages"]) <= set(STAGES), "Unknown stage: " + key)
+    check(
+        d["access"]
+        in (["personal", "reference"] if personal else ["included", "reference"]),
+        "Invalid access for " + key,
+    )
+    source = d["source"]
+    check(source == source.strip() and "\\" not in source, "Invalid source: " + key)
+    if d["access"] == "included":
+        # Relative to plugins/avdhesh; "../<plugin>/..." reaches the toolkit's other plugins.
+        p = (PLUGIN / source).resolve()
+        check(
+            not Path(source).is_absolute()
+            and PLUGIN.parent in p.parents
+            and p.is_file(),
+            "Missing plugin file: " + source,
+        )
+    elif d["access"] == "reference" or ":" in source or source.startswith("//"):
+        u = urlparse(source)
+        check(
+            source.startswith("https://")
+            and u.hostname
+            and not u.username
+            and not u.password
+            and not re.search(r"\s", source),
+            "Expected HTTPS source for " + key,
+        )
+
+
+def library(extra):
+    check(
+        isinstance(extra, dict)
+        and set(extra) == {"entries", "hidden"}
+        and all(isinstance(v, list) for v in extra.values()),
+        "Invalid personal.json",
+    )
+    rows = {}
+    for records, personal in [(read(BASE)["entries"], False), (extra["entries"], True)]:
+        for item in records:
+            validate(item, personal)
+            check(item["id"] not in rows, "Duplicate id: " + item["id"])
+            rows[item["id"]] = item
+    check(all(string(x) and x in rows for x in extra["hidden"]), "Unknown hidden ID")
+    return rows
+
+
+def replace(path, content):
+    with tempfile.NamedTemporaryFile(
+        "w", dir=path.parent, delete=False, encoding="utf-8"
+    ) as f:
+        f.write(content)
+    os.replace(f.name, path)
+
+
+def render(rows):
+    data = (
+        json.dumps(list(rows), ensure_ascii=False)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
+    page = (
+        (ROOT / "web/index.html")
+        .read_text(encoding="utf-8")
+        .replace("@@VERSION@@", html.escape(VERSION))
+        .replace("@@RECORDS@@", data)
+    )
+    replace(ROOT / "Library.html", page)
+
+
+def words(s):
+    return set(re.findall(r"[a-z0-9]+", s.lower())) - STOP
+
+
+def score(d, terms):
+    index = words(" ".join([d["summary"], d["provider"], d["kind"], *d["stages"]]))
+    title = words(d["name"] + " " + d["id"])
+    tags = words(" ".join(d["tags"]))
+    return 5 * len(title & terms) + 3 * len(tags & terms) + len(index & terms)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Choose any component for any stage. No external providers are run."
+    )
+    parser.add_argument("--version", action="version", version=VERSION)
+    commands = parser.add_subparsers(dest="op", required=True)
+    for op in ("list", "find"):
+        p = commands.add_parser(
+            op,
+            help="Browse visible records"
+            if op == "list"
+            else "Rank records by local keyword overlap",
+        )
+        if op == "find":
+            p.add_argument("query", nargs="+")
+            p.add_argument("--limit", type=int, default=5)
+        p.add_argument(
+            "--stage", choices=STAGES, help="Explicit filter. U means universal."
+        )
+        p.add_argument("--kind", choices=KINDS)
+        p.add_argument("--access", choices=ACCESS)
+        p.add_argument("--json", action="store_true")
+        p.add_argument("--all", action="store_true", help="Also include hidden entries")
+    for name, desc in [
+        ("show", "Show one entry"),
+        ("hide", "Hide from recommendations"),
+        ("unhide", "Restore visibility"),
+        ("remove", "Unregister a personal entry without deleting its source"),
+    ]:
+        commands.add_parser(name, help=desc).add_argument("id")
+    commands.add_parser("add", help="Register one new JSON entry").add_argument(
+        "file", type=Path
+    )
+    for name, desc in [
+        ("check", "Validate catalog and shipped paths"),
+        ("doctor", "Check tools and manifest validation"),
+        ("build", "Refresh Library.html"),
+    ]:
+        commands.add_parser(name, help=desc)
+    args = parser.parse_args()
+    extra = read(PERSONAL) if PERSONAL.exists() else {"entries": [], "hidden": []}
+    rows = library(extra)
+    op = args.op
+    if hasattr(args, "id"):
+        check(args.id in rows, "Unknown ID: " + args.id)
+    if op in ("add", "hide", "unhide", "remove"):
+        if op == "add":
+            extra["entries"].append(read(args.file))
+        elif op == "hide":
+            if args.id not in extra["hidden"]:
+                extra["hidden"].append(args.id)
+        else:
+            if op == "remove":
+                check(
+                    rows[args.id] in extra["entries"],
+                    "Only personal records can be removed. Use hide for built-ins.",
+                )
+                extra["entries"].remove(rows[args.id])
+            extra["hidden"] = [x for x in extra["hidden"] if x != args.id]
+        rows = library(extra)
+        replace(PERSONAL, json.dumps(extra, indent=2, ensure_ascii=False) + "\n")
+        print(
+            "Updated personal.json. No source files or installed components were changed."
+        )
+        op = "build"
+    visible = [d for d in rows.values() if d["id"] not in extra["hidden"]]
+    if op == "build":
+        render(visible)
+        print("Refreshed Library.html with", len(visible), "visible records.")
+    elif op in ("doctor", "check"):
+        print(f"Catalog OK | v{VERSION} | {len(rows)} records | {len(visible)} visible")
+        if op == "doctor":
+            check(
+                shutil.which("claude"),
+                "Claude Code missing from PATH. Offline catalog commands still work.",
+            )
+            for cmd in (
+                ["--version"],
+                ["plugin", "validate", str(ROOT), "--strict"],
+                ["plugin", "validate", str(PLUGIN), "--strict"],
+                ["plugin", "validate", str(ROOT / "plugins/context-bar"), "--strict"],
+                ["plugin", "test", str(ROOT / "plugins/context-bar")],
+            ):
+                subprocess.run(["claude"] + cmd, check=True)
+    elif op == "show":
+        print(json.dumps(rows[args.id], indent=2, ensure_ascii=False))
+    else:
+        result = [
+            d
+            for d in (rows.values() if args.all else visible)
+            if all(
+                not getattr(args, k) or d[k] == getattr(args, k)
+                for k in ("kind", "access")
+            )
+            and (not args.stage or args.stage in d["stages"])
+        ]
+        if op == "find":
+            q = words(" ".join(args.query))
+            check(args.limit > 0, "Choose a positive limit")
+            result = sorted(
+                [d for d in result if score(d, q)], key=lambda d: -score(d, q)
+            )[: args.limit]
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        elif not result:
+            print("No matches. Try a shorter keyword or remove a filter.")
+        else:
+            for d in result:
+                print(
+                    f"{d['id']:<21} {d['kind']:<12} {d['access']:<10} {','.join(d['stages']):<12} {d['name']}"
+                )
+                if op == "find":
+                    print(
+                        "  "
+                        + d["summary"]
+                        + " "
+                        + d["caution"]
+                        + "\n  "
+                        + d.get("command", d["source"])
+                    )
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        subprocess.CalledProcessError,
+    ) as err:
+        sys.exit("Toolkit: " + str(err))

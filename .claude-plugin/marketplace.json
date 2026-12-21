@@ -1,0 +1,21 @@
+{
+  "name": "avdhesh-toolkit",
+  "metadata": {
+    "description": "Avdhesh’s library for finding engineering tools and choosing how to work."
+  },
+  "owner": {
+    "name": "Avdhesh Bhadoriya"
+  },
+  "plugins": [
+    {
+      "name": "avdhesh",
+      "source": "./plugins/avdhesh",
+      "description": "Find capabilities by task and use optional discovery, scope and review skills."
+    },
+    {
+      "name": "context-bar",
+      "source": "./plugins/context-bar",
+      "description": "Optional status band below the typing box. Installed only on request; not part of the avdhesh plugin."
+    }
+  ]
+}
