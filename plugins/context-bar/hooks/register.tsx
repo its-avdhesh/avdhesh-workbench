@@ -49,20 +49,19 @@ export function inLibrary(name: string, names: readonly string[]): boolean {
   return names.some(n => sameSkill(name, n))
 }
 
-/** Catppuccin Mocha: one soft pastel per part of the bar, on a dark terminal. */
+/**
+ * Crimson and cream: a warm, professional set for dark terminals. Cream carries
+ * the text, a deep brick red marks the model, and status colours stay muted.
+ */
 export const C = {
-  mauve: '#cba6f7', // model
-  blue: '#89b4fa', // ctx label, lib skills
-  sky: '#89dceb', // clock
-  peach: '#fab387', // skills label, task running
-  yellow: '#f9e2af', // you; ctx 60-84%
-  teal: '#94e2d5', // auto skills
-  pink: '#f5c2e7', // total
-  lavender: '#b4befe', // task label
-  green: '#a6e3a1', // ctx under 60%; task done
-  red: '#f38ba8', // ctx 85%+
-  surface: '#45475a', // empty bar cells
-  overlay: '#6c7086', // separators, idle
+  model: '#c8553d', // model name: brick red
+  label: '#9a8c78', // labels: warm taupe
+  value: '#e8dcc0', // numbers, clock, total: cream
+  ok: '#9fb08a', // olive: ctx under 60%, task done, kit loaded
+  warn: '#d8a657', // amber: ctx 60-84%, task running, kit disabled
+  bad: '#e06c5a', // vermilion: ctx 85%+, kit failed
+  surface: '#3b3330', // empty bar cells: warm charcoal
+  overlay: '#6b5f56', // separators, idle, kit missing: warm grey
 } as const
 
 /** The toolkit plugin this bar reports on, as the engine names it. */
@@ -79,9 +78,9 @@ export function toolkitStatus(
 ): { text: string; color: string } | null {
   if (plugins === undefined) return null
   const mine = plugins.filter(p => p.name === TOOLKIT || p.name.startsWith(`${TOOLKIT}@`))
-  if (mine.some(p => p.state === 'enabled')) return { text: 'kit✓', color: C.green }
-  if (mine.some(p => p.state === 'failed')) return { text: 'kit✗', color: C.red }
-  if (mine.some(p => p.state === 'disabled')) return { text: 'kit○', color: C.yellow }
+  if (mine.some(p => p.state === 'enabled')) return { text: 'kit✓', color: C.ok }
+  if (mine.some(p => p.state === 'failed')) return { text: 'kit✗', color: C.bad }
+  if (mine.some(p => p.state === 'disabled')) return { text: 'kit○', color: C.warn }
   return { text: 'kit–', color: C.overlay }
 }
 
@@ -95,9 +94,9 @@ export function prettyModel(id: string): string {
 }
 
 export function contextColor(percent: number): string {
-  if (percent >= 85) return C.red
-  if (percent >= 60) return C.yellow
-  return C.green
+  if (percent >= 85) return C.bad
+  if (percent >= 60) return C.warn
+  return C.ok
 }
 
 export function clockText(ms: number): string {
@@ -271,31 +270,31 @@ export const register: Register = on => {
       // Directly under the typing box, with one empty line before the hint line.
       <Box flexDirection="column" marginBottom={1}>
       <Box>
-        <Text color={C.mauve} bold>◆ {model}</Text>
+        <Text color={C.model}>◆ {model}</Text>
         {kit && <Text color={kit.color}> {kit.text}</Text>}
         {sep}
-        <Text color={C.blue}>ctx </Text>
+        <Text color={C.label}>ctx </Text>
         <Text color={ctxColor}>{'█'.repeat(filled)}</Text>
         <Text color={C.surface}>{'░'.repeat(CELLS - filled)}</Text>
-        <Text color={ctxColor} bold> {pct === null ? '--' : `${pct}%`}</Text>
+        <Text color={ctxColor}> {pct === null ? '--' : `${pct}%`}</Text>
         {sep}
-        <Text color={C.sky}>🕒 {ms ? clockText(ms) : '--:--'}</Text>
+        <Text color={C.value}>🕒 {ms ? clockText(ms) : '--:--'}</Text>
         {sep}
-        <Text color={C.peach}>skills </Text>
-        <Text color={C.teal}>auto {b.modelSkills}</Text>
+        <Text color={C.label}>skills </Text>
+        <Text color={C.value}>auto {b.modelSkills}</Text>
         <Text color={C.overlay}> · </Text>
-        <Text color={C.yellow}>you {b.userSkills}</Text>
+        <Text color={C.value}>you {b.userSkills}</Text>
         <Text color={C.overlay}> · </Text>
-        <Text color={C.blue}>lib {b.libSkills}</Text>
+        <Text color={C.value}>lib {b.libSkills}</Text>
         <Text color={C.overlay}> · </Text>
-        <Text color={C.pink} bold>total {total}</Text>
+        <Text color={C.value}>total {total}</Text>
         {sep}
-        <Text color={C.lavender}>task </Text>
+        <Text color={C.label}>task </Text>
         {isTaskOn ? (
           <Text>
-            <Text color={isTaskDone ? C.green : C.peach}>{'▰'.repeat(donePips)}</Text>
+            <Text color={isTaskDone ? C.ok : C.warn}>{'▰'.repeat(donePips)}</Text>
             <Text color={C.surface}>{'▱'.repeat(pips - donePips)}</Text>
-            <Text color={isTaskDone ? C.green : C.peach} bold>
+            <Text color={isTaskDone ? C.ok : C.warn}>
               {` ${b.agentsDone}/${b.agentsStarted}${isTaskDone ? ' ✓' : ''}`}
             </Text>
           </Text>

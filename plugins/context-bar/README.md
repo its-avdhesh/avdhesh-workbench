@@ -9,8 +9,8 @@ An optional, separate plugin. It draws one coloured row below the Claude Code ty
 | Part | Meaning |
 |---|---|
 | Model | The session's current model |
-| kit | Next to the model: whether this session has the avdhesh plugin. Green `kit✓` loaded, dim `kit–` not installed, yellow `kit○` disabled, red `kit✗` failed to load. Hidden when Claude Code does not report plugins |
-| ctx | Context window used. Green under 60%, yellow to 84%, red from 85% |
+| kit | Next to the model: whether this session has the avdhesh plugin. Olive `kit✓` loaded, dim `kit–` not installed, amber `kit○` disabled, vermilion `kit✗` failed to load. Hidden when Claude Code does not report plugins |
+| ctx | Context window used. Olive under 60%, amber to 84%, vermilion from 85% |
 | Clock | Local time, refreshed every 15 seconds |
 | skills auto | Skills Claude loaded by itself through its Skill tool, in the main conversation |
 | skills you | Skills you typed as `/name` (any skill, not built-in commands like `/model`) |
@@ -18,7 +18,7 @@ An optional, separate plugin. It draws one coloured row below the Claude Code ty
 | skills total | auto + you |
 | task | Subagents finished out of subagents started since your last typed prompt |
 
-Counts are approximations. Skill counts are invocations since the last compaction, which resets them. Skills preloaded into a subagent are not counted. The library is read from `../avdhesh/library/` next to this plugin, so `lib` stays 0 when the plugin is used outside the toolkit folder. Task progress counts subagents, not progress inside one. Colours follow the Catppuccin Mocha palette and suit dark terminals.
+Counts are approximations. Skill counts are invocations since the last compaction, which resets them. Skills preloaded into a subagent are not counted. The library is read from `../avdhesh/library/` next to this plugin, so `lib` stays 0 when the plugin is used outside the toolkit folder. Task progress counts subagents, not progress inside one. Colours are a warm crimson-and-cream set for dark terminals: cream for numbers, taupe for labels, brick red for the model, with olive, amber and vermilion kept for context fill, task state and the kit tag.
 
 ## Install
 

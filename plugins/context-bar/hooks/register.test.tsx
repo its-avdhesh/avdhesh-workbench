@@ -21,9 +21,9 @@ test('model ids read as names', () => {
   expect(prettyModel('claude-sonnet-5-5[1m]')).toBe('Sonnet 5.5')
   expect(prettyModel('claude-haiku-5-5-20260101')).toBe('Haiku 5.5')
   expect(prettyModel('gpt-x')).toBe('gpt-x')
-  expect(contextColor(10)).toBe('#a6e3a1')
-  expect(contextColor(70)).toBe('#f9e2af')
-  expect(contextColor(90)).toBe('#f38ba8')
+  expect(contextColor(10)).toBe('#9fb08a')
+  expect(contextColor(70)).toBe('#d8a657')
+  expect(contextColor(90)).toBe('#e06c5a')
   expect(clockText(new Date(2026, 0, 1, 9, 5).getTime())).toBe('09:05')
 })
 
