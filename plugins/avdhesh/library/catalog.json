@@ -239,7 +239,7 @@
         "U"
       ],
       "summary": "Show a coloured row below the typing box with the model, context window usage, time, skills in context and subagent task progress.",
-      "caution": "Separate opt-in plugin with an observe-only hooks module. Install it yourself; the toolkit installer does not.",
+      "caution": "Separate opt-in plugin with an observe-only hooks module. Install it yourself; the workbench installer does not.",
       "tags": [
         "status",
         "statusline",

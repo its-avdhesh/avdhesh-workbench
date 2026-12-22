@@ -1,4 +1,4 @@
-# Maintaining the Avdhesh Claude Toolkit
+# Maintaining the Avdhesh Workbench
 
 This repository helps people choose capabilities for a task. Preserve user choice. A stage is a hint, never a required sequence. Keep discovery separate from execution and upstream references distinct from included files.
 

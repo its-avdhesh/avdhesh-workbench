@@ -57,7 +57,7 @@ class LibraryTests(unittest.TestCase):
         entry = json.loads(self.cli("show", "context-bar"))
         self.assertEqual((entry["kind"], entry["access"]), ("plugin", "included"))
         self.assertTrue((self.root / "plugins/avdhesh" / entry["source"]).resolve().is_file())
-        # An included path may reach other toolkit plugins, never outside plugins/.
+        # An included path may reach other workbench plugins, never outside plugins/.
         catalog = self.root / "plugins/avdhesh/library/catalog.json"
         data = json.loads(catalog.read_text())
         for row in data["entries"]:

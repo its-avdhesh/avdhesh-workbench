@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Avdhesh Toolkit. Standard-library-only catalog commands."""
+"""Avdhesh Workbench. Standard-library-only catalog commands."""
 
 import argparse
 import html
@@ -139,7 +139,7 @@ def validate(d, personal):
     source = d["source"]
     check(source == source.strip() and "\\" not in source, "Invalid source: " + key)
     if d["access"] == "included":
-        # Relative to plugins/avdhesh; "../<plugin>/..." reaches the toolkit's other plugins.
+        # Relative to plugins/avdhesh; "../<plugin>/..." reaches the workbench's other plugins.
         p = (PLUGIN / source).resolve()
         check(
             not Path(source).is_absolute()
@@ -343,4 +343,4 @@ if __name__ == "__main__":
         TypeError,
         subprocess.CalledProcessError,
     ) as err:
-        sys.exit("Toolkit: " + str(err))
+        sys.exit("Workbench: " + str(err))

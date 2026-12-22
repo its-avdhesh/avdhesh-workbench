@@ -597,7 +597,7 @@
             <path d="M3 29 16 5h5L8 29z" fill="#89edd0" />
             <path d="m22 12 11 17h-7l-7-11z" fill="#fdfefb" />
             <path d="M13 29l4-7h4l4 7z" fill="#f2bb71" /></svg
-          >Avdhesh Toolkit <span class="ver">v@@VERSION@@</span>
+          >Avdhesh Workbench <span class="ver">v@@VERSION@@</span>
         </div>
         <button id="guide">Quick start</button>
       </nav>
@@ -658,7 +658,7 @@
         Stars keep a shortlist in this browser when local storage is available.
       </p>
       <p>
-        <b>Included</b> files ship in the toolkit ZIP. <b>Upstream</b> entries
+        <b>Included</b> files ship in the workbench ZIP. <b>Upstream</b> entries
         link to optional projects. <b>Personal</b> entries point to your own
         resources. This page never runs or installs them.
       </p>
@@ -668,7 +668,7 @@
       <code>/avdhesh:find Help me define release scope</code>
       <p>
         To register a personal entry, copy and edit the example first, then run
-        the command below. Reopen the generated Library.html from the toolkit
+        the command below. Reopen the generated Library.html from the workbench
         folder.
       </p>
       <code>python3 toolkit add my-component.json</code
@@ -747,12 +747,12 @@
       </form>
       <div id="finish" hidden>
         <p>
-          From the extracted toolkit folder, import your downloaded file. Adjust
+          From the extracted workbench folder, import your downloaded file. Adjust
           the path if you saved it elsewhere.
         </p>
         <code id="importcmd"></code>
         <p>
-          Reopen the toolkit's Library.html after import. Your downloaded JSON
+          Reopen the workbench's Library.html after import. Your downloaded JSON
           registers a description only. The referenced component must be
           installed or created separately.
         </p>
@@ -802,7 +802,7 @@
         el.onclick = fn;
         return el;
       }
-      // Included sources are relative to plugins/avdhesh; "../x/" is another toolkit plugin.
+      // Included sources are relative to plugins/avdhesh; "../x/" is another workbench plugin.
       function filePath(d) {
         if (d.access !== "included") return d.source;
         return d.source.startsWith("../")
@@ -977,8 +977,8 @@
                   : d.kind === "agent"
                     ? "Ask Claude Code to use the avdhesh:scope-auditor agent."
                     : d.kind === "plugin" && d.access === "included"
-                    ? "Separate plugin in this toolkit. Its README explains how to install it."
-                    : "Open this file in the extracted toolkit and adapt it to your project.",
+                    ? "Separate plugin in this workbench. Its README explains how to install it."
+                    : "Open this file in the extracted workbench and adapt it to your project.",
             "sub",
           ),
         );

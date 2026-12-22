@@ -13,7 +13,7 @@ def listing(*args):
     return json.loads(subprocess.check_output(['claude','plugin',*args,'--json'], text=True))
 
 root = Path.cwd().resolve()
-name = 'avdhesh-toolkit'
+name = 'avdhesh-workbench'
 for store in listing('marketplace','list'):
     if store.get('name') == name:
         if store.get('source') != 'directory' or Path(store.get('path') or store.get('installLocation') or '/').resolve() != root:
@@ -22,7 +22,7 @@ for store in listing('marketplace','list'):
 
 def installed():
     for row in listing('list'):
-        if row.get('id')=='avdhesh@avdhesh-toolkit':
+        if row.get('id')=='avdhesh@avdhesh-workbench':
             if not row.get('enabled'):
                 raise SystemExit('Already installed but disabled. Your preference was preserved.')
             if row.get('readFromFolder') and Path(row['readFromFolder']).resolve()!=root/'plugins/avdhesh':

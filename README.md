@@ -1,4 +1,4 @@
-# Avdhesh Claude Toolkit
+# Avdhesh Workbench
 
 **v0.1.0 · Local preview** · A personal library for choosing engineering capabilities.
 
@@ -49,7 +49,7 @@ The four skills are explicitly invoked. The agent has Read, Glob and Grep. The l
 
 ## Optional context bar
 
-`plugins/context-bar` is a separate plugin that draws one coloured row below the typing box: the model, how full the context window is, the time, skills in context (loaded automatically, typed by you, and how many are in this library), and subagent progress for the current task. It uses an observe-only hooks module, so it is never installed by `scripts/install.sh`. Try it for one session with `claude --plugin-dir ./plugins/context-bar`, or after running the installer keep it with `claude plugin install context-bar@avdhesh-toolkit --scope user`. See [its README](plugins/context-bar/README.md).
+`plugins/context-bar` is a separate plugin that draws one coloured row below the typing box: the model, how full the context window is, the time, skills in context (loaded automatically, typed by you, and how many are in this library), and subagent progress for the current task. It uses an observe-only hooks module, so it is never installed by `scripts/install.sh`. Try it for one session with `claude --plugin-dir ./plugins/context-bar`, or after running the installer keep it with `claude plugin install context-bar@avdhesh-workbench --scope user`. See [its README](plugins/context-bar/README.md).
 
 ## Use the library offline
 

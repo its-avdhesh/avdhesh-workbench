@@ -4,7 +4,7 @@ Start with one task you actually perform. A stage is a browsing hint. Several op
 
 ## Register a reference
 
-Copy examples/component.json, pick an unused lowercase hyphenated ID, and change the name, summary, caution, tags and provider. Use a file path with forward slashes for personal material or an HTTPS link for external material. Use "access" of "personal" for your own records or "reference" for a third party. Use "kind" of plugin, skill, agent, tool, mcp, workflow, memory, rule, instruction, template or hook. Stage values are L1, L2, L3, L4 and U. Add a "command" only if you have verified the command. The toolkit never executes a field in the catalog.
+Copy examples/component.json, pick an unused lowercase hyphenated ID, and change the name, summary, caution, tags and provider. Use a file path with forward slashes for personal material or an HTTPS link for external material. Use "access" of "personal" for your own records or "reference" for a third party. Use "kind" of plugin, skill, agent, tool, mcp, workflow, memory, rule, instruction, template or hook. Stage values are L1, L2, L3, L4 and U. Add a "command" only if you have verified the command. The workbench never executes a field in the catalog.
 
 Import the file with `python3 toolkit add path/to/entry.json`. To edit a registered description, back up personal.json, update the entry there, then run `python3 toolkit check` and `python3 toolkit build`. Concurrent editing is not supported. The main catalog is in plugins/avdhesh/library/catalog.json. A new ID must be unique across both files.
 
@@ -41,7 +41,7 @@ Add an entry to the entries array of catalog.json. Use a standalone object like 
 }
 ```
 
-An included source is relative to plugins/avdhesh. To list another plugin of this toolkit, start the path with `../`, for example `../context-bar/README.md`. Paths outside the plugins folder are refused.
+An included source is relative to plugins/avdhesh. To list another plugin of this workbench, start the path with `../`, for example `../context-bar/README.md`. Paths outside the plugins folder are refused.
 
 Run `python3 toolkit doctor` and `python3 toolkit build`. Start a new session and test the command. For a maintained change, update the changelog and plugin version. Update the expected command list in tests/test_toolkit.py when the shipped set changes. Maintain custom source changes in your private repository or back them up separately. A replacement ZIP will not merge them.
 

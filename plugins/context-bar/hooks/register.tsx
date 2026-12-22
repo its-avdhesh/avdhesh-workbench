@@ -17,7 +17,7 @@ const now = atom({ plugin: 'context-bar', key: 'now' } as const, 0)
 
 const CELLS = 12
 
-/** The toolkit library, beside this plugin: plugins/avdhesh/library/. */
+/** The workbench library, beside this plugin: plugins/avdhesh/library/. */
 const LIBRARY = ['catalog.json', 'personal.json']
 
 /** `avdhesh:find` -> `find`; a bare name is its own short name. */
@@ -64,13 +64,13 @@ export const C = {
   overlay: '#6b5f56', // separators, idle, kit missing: warm grey
 } as const
 
-/** The toolkit plugin this bar reports on, as the engine names it. */
+/** The workbench plugin this bar reports on, as the engine names it. */
 export const TOOLKIT = 'avdhesh'
 
 type LoadedPlugin = { name: string; scope: string; state: 'enabled' | 'disabled' | 'failed' }
 
 /**
- * Whether this session has the avdhesh toolkit plugin, from the engine's list of
+ * Whether this session has the avdhesh workbench plugin, from the engine's list of
  * loaded plugins. `undefined` means the host does not say.
  */
 export function toolkitStatus(
@@ -115,7 +115,7 @@ async function readLibrary($: EngineInterface): Promise<string[]> {
       const entries = (data as { entries?: unknown })?.entries
       names.push(...libraryNames(Array.isArray(entries) ? (entries as Entry[]) : []))
     } catch {
-      // Missing (plugin used outside the toolkit) or unreadable: counts as empty.
+      // Missing (plugin used outside the workbench) or unreadable: counts as empty.
     }
   }
   return names

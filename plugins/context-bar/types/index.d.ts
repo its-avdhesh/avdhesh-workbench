@@ -5,7 +5,7 @@ export type Bar = {
   userSkills: number
   /** Skills Claude loaded itself (Skill tool, main conversation), since the last compaction. */
   modelSkills: number
-  /** Of those, how many are entries in the toolkit catalog or personal.json. */
+  /** Of those, how many are entries in the workbench catalog or personal.json. */
   libSkills: number
   /** Subagents started for the current task. */
   agentsStarted: number

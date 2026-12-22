@@ -38,13 +38,13 @@ test('skill names match with or without a plugin prefix', () => {
   expect(inLibrary('dataviz', names)).toBe(false)
 })
 
-test('the toolkit hint says whether the avdhesh plugin is in this session', () => {
+test('the workbench hint says whether the avdhesh plugin is in this session', () => {
   const other = { name: 'context-bar', scope: 'session', state: 'enabled' } as const
   expect(toolkitStatus(undefined)).toBe(null)
   expect(toolkitStatus([])?.text).toBe('kit–')
   expect(toolkitStatus([other])?.text).toBe('kit–')
   expect(toolkitStatus([other, { name: 'avdhesh', scope: 'user', state: 'enabled' }])?.text).toBe('kit✓')
-  expect(toolkitStatus([{ name: 'avdhesh@avdhesh-toolkit', scope: 'project', state: 'enabled' }])?.text).toBe('kit✓')
+  expect(toolkitStatus([{ name: 'avdhesh@avdhesh-workbench', scope: 'project', state: 'enabled' }])?.text).toBe('kit✓')
   expect(toolkitStatus([{ name: 'avdhesh', scope: 'user', state: 'disabled' }])?.text).toBe('kit○')
   expect(toolkitStatus([{ name: 'avdhesh', scope: 'user', state: 'failed' }])?.text).toBe('kit✗')
   expect(toolkitStatus([{ name: 'avdhesh-extra', scope: 'user', state: 'enabled' }])?.text).toBe('kit–')

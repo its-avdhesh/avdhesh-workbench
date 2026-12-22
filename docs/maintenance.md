@@ -8,13 +8,13 @@ Record the current plugin version with `python3 toolkit --version`. Keep the wor
 
 Check `claude plugin list` and `claude plugin marketplace list`. For the local marketplace, keep the original folder at its registered path. Claude Code can load edits from that folder. Treat every change to local plugin code as a change to what Claude can run.
 
-To disable temporarily use `claude plugin disable avdhesh@avdhesh-toolkit`. To re-enable use `claude plugin enable avdhesh@avdhesh-toolkit`.
+To disable temporarily use `claude plugin disable avdhesh@avdhesh-workbench`. To re-enable use `claude plugin enable avdhesh@avdhesh-workbench`.
 
-To remove this plugin from user scope and keep plugin data, run the commands below. Only remove the local marketplace if it is still your own avdhesh-toolkit marketplace with no other needed plugins.
+To remove this plugin from user scope and keep plugin data, run the commands below. Only remove the local marketplace if it is still your own avdhesh-workbench marketplace with no other needed plugins.
 
 ```sh
-claude plugin uninstall avdhesh@avdhesh-toolkit --keep-data
-claude plugin marketplace remove avdhesh-toolkit
+claude plugin uninstall avdhesh@avdhesh-workbench --keep-data
+claude plugin marketplace remove avdhesh-workbench
 ```
 
 The source folder remains yours. If registration succeeded but installation was interrupted, inspect the marketplace list and rerun the installer from the same folder. Resolve collisions manually instead of overwriting another marketplace.
